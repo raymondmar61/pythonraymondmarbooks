@@ -140,3 +140,30 @@ print(reachtopofstairsbottomup(1)) #print 1
 print(reachtopofstairsbottomup(2)) #print 2
 print(reachtopofstairsbottomup(3)) #print 3
 print(reachtopofstairsbottomup(5)) #print 8
+
+#Learn Dynamic Programming with Animations – Full Course for Beginners [66hDgWottdA]
+
+'''
+The Tribonacci sequence extends the Fibonacci concept by summing the previous three numbers instead of two numbers.
+T(0) = 0
+T(1) = 1
+T(2) = 1
+For n >= 3:  T(n) = T(n-1) + T(n-2) + T(n-3).  n is an integer.  The sequence sum is 0, 1, 1, 2, 4, 7, 13, 24, . . .
+T(4) = T(3) + T(2) + T(1) or 2 + 1 + 1 equals 4.
+T(25) = 1389537
+'''
+def nthtribinaccinumber(n: int) -> int:
+    if n == 0:
+        return 0
+    if n <= 2:
+        return 1
+    t0, t1, t2 = 0, 1, 1
+    for x in range(3, n + 1):
+        t0, t1, t2 = t1, t2, t0 + t1 + t2 #tuple assignment or tuple variable assignment
+    return t2
+
+
+print(nthtribinaccinumber(0)) #print 0
+print(nthtribinaccinumber(2)) #print 1
+print(nthtribinaccinumber(4)) #print 4
+print(nthtribinaccinumber(25)) #print 1389537
