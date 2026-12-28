@@ -167,3 +167,63 @@ print(nthtribinaccinumber(0)) #print 0
 print(nthtribinaccinumber(2)) #print 1
 print(nthtribinaccinumber(4)) #print 4
 print(nthtribinaccinumber(25)) #print 1389537
+
+'''
+House Robber.  Learn constant transition.
+
+You're a robber planning to rob houses along a street.  Each house contains treasure amounts.  You can't rob two adjacent houses.
+
+Determine the maximum amount to rob given a list of treausre amounts as integers.  The list variable is nums.
+'''
+def rob(nums: list[int]) -> int:
+    n = len(nums) #nums list length represent number of houses
+    #Two bases cases
+    if n == 0: #No homes to rob.  Amount is zero.  nums list length is 0.
+        return 0
+    if n <= 2: #Rob either the first house or the second house only.  nums list length is 0, 1, or 2.
+        return max(nums)
+    prev2 = nums[0]
+    prev1 = max(nums[0], nums[1])
+    #For loop check the rest of the houses
+    for i in range(2, n):
+        curr = max(prev1, prev2 + nums[i])
+        prev2 = prev1
+        prev1 = curr
+    return prev1
+
+
+print(rob([1, 2, 3, 1])) #print 4
+
+#Dynamic Programming 1D - Full Course - Python [_i4Yxeh5ceQ]
+#Five stairs 1, 2, 3, 4, and 5.  Start at ground level 0.  How many ways to climb up five stairs.  Take one step or take two steps.  Bottom up solution.  Count the number of ways climb down five stairs.  Answer is the same climbing up or climbing down.
+'''
+index=0 step; index=1 step; index=2 step; index=3 step; index=4 step; index=5 step
+Start from the top going down.  Evaluate going up how many ways to go to five.  It's Fibonacci numbers.
+5 step is one way because you're already at step 5.
+4 step is one way because there is one step from 4 to 5.
+3 step is two ways because can take one step from 3 to 4 or take two steps from 3 to 5.  Or 5 step one plus 4 step one equals two.
+2 step is three ways because can take one step from 2 to 3 or take two steps from 2 to 4.  Or 4 step one plus 3 step two equals three.
+1 step is five ways because can take one step from 1 to 2 or take two steps from 1 to 3.  Or 3 step two plus 2 step three equals five.
+0 step is eight ways becuase can take one stemp from 0 to 1 or take two steps from 0 to 2.  Or 2 step three plus 1 step five equals eight.
+'''
+def climbstairs(numberofstairs):
+    #Base case variables one and two.  Or the first step and the second step.
+    one = 1
+    two = 1
+    for i in range(numberofstairs - 1):
+        temp = one
+        one = one + two
+        two = temp
+        #print("one", one, "two", two, ". temp", temp)
+        '''
+        one 2 two 1 . temp 1
+        one 3 two 2 . temp 2
+        one 5 two 3 . temp 3
+        one 8 two 5 . temp 5
+        '''
+    return f"There are {one} ways to climb {numberofstairs} steps up or down."
+
+
+print(climbstairs(5)) #print There are 8 ways to climb 5 steps up or down.
+print(climbstairs(3)) #print There are 3 ways to climb 3 steps up or down.
+print(climbstairs(50)) #print There are 20365011074 ways to climb 50 steps up or down.
